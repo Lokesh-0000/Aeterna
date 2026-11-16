@@ -1,0 +1,47 @@
+﻿name: aeterna
+description: AI-driven nutritional and metabolic tracking — Flutter Android client.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # HTTP & Networking
+  dio: ^5.4.3+1               # Feature-rich HTTP client; handles multipart/form-data natively
+  pretty_dio_logger: ^1.3.1   # Structured request/response logging in debug builds
+
+  # Image capture & selection
+  image_picker: ^1.1.2        # Camera + gallery picker; wraps Android CameraX & photo picker
+  image: ^4.1.7               # In-process image resizing before upload
+
+  # State management
+  flutter_riverpod: ^2.5.1    # Compile-safe, testable state management
+  riverpod_annotation: ^2.3.5 # Code-gen annotations for @riverpod providers
+
+  # UI utilities
+  cupertino_icons: ^1.0.8
+  cached_network_image: ^3.3.1
+  shimmer: ^3.0.0             # Skeleton loaders for async data
+  fl_chart: ^0.68.0           # Metabolic trend charts on the dashboard
+
+  # Serialization
+  json_annotation: ^4.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  build_runner: ^2.4.9
+  json_serializable: ^6.8.0
+  riverpod_generator: ^2.4.0
+  custom_lint: ^0.6.4
+  riverpod_lint: ^2.3.10
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/

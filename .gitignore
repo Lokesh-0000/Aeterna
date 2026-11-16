@@ -1,0 +1,205 @@
+﻿# =============================================================================
+# Aeterna — .gitignore
+# Stack: Python · FastAPI · ML (PyTorch/TF/ONNX) · Node/Frontend · Docker
+# =============================================================================
+
+
+# =============================================================================
+# Python
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+*.whl
+.eggs/
+
+# Type checking & linting caches
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# Testing
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.cover
+.hypothesis/
+
+# Jupyter / IPython
+.ipynb_checkpoints/
+*.ipynb
+profile_default/
+ipython_config.py
+
+# pyenv / poetry
+.python-version
+poetry.lock
+
+
+# =============================================================================
+# ML Compute — Model Weights & Artifacts
+# (Large binary files; manage with DVC or a model registry instead)
+# =============================================================================
+
+# Vision module weights — primary exclusion
+ml_compute/vision/weights/
+
+# All weight/checkpoint formats across the entire project
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.hdf5
+*.keras
+*.onnx
+*.pb
+*.tflite
+*.safetensors
+*.bin
+
+# TensorBoard logs
+runs/
+logs/tensorboard/
+ml_compute/**/logs/
+ml_compute/**/runs/
+
+# MLflow artifacts
+mlruns/
+mlartifacts/
+
+# Weights & Biases
+wandb/
+
+# General model output directories
+ml_compute/**/checkpoints/
+ml_compute/**/saved_models/
+ml_compute/**/artifacts/
+
+
+# =============================================================================
+# Data — Raw & Processed Datasets
+# (Use DVC or cloud storage for large data; commit only schemas/samples)
+# =============================================================================
+data/raw/
+data/processed/
+
+# Allow nutrition DB (versioned reference data)
+!data/nutrition_db/
+
+# Common data format artifacts
+*.parquet
+*.feather
+*.arrow
+*.csv.gz
+*.tsv.gz
+
+
+# =============================================================================
+# Monitoring — Logs
+# =============================================================================
+monitoring/logs/
+monitoring/**/*.log
+*.log
+*.log.*
+
+
+# =============================================================================
+# Frontend
+# =============================================================================
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build output
+frontend/dist/
+frontend/build/
+frontend/.next/
+frontend/out/
+frontend/.nuxt/
+frontend/.output/
+frontend/.svelte-kit/
+
+# Cache
+frontend/.cache/
+frontend/.parcel-cache/
+frontend/.vite/
+.turbo/
+
+# Environment
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+
+# =============================================================================
+# Docker
+# =============================================================================
+.docker/
+docker-compose.override.yml
+
+
+# =============================================================================
+# IDE & Editor
+# =============================================================================
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+
+# =============================================================================
+# OS
+# =============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+desktop.ini
+
+
+# =============================================================================
+# Secrets & Credentials
+# =============================================================================
+*.pem
+*.key
+*.crt
+*.p12
+secrets/
+credentials/
+service_account*.json
