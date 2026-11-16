@@ -63,7 +63,9 @@ poetry.lock
 # =============================================================================
 
 # Vision module weights — primary exclusion
-ml_compute/vision/weights/
+ml_compute/vision/weights/*
+!ml_compute/vision/weights/.gitkeep
+!ml_compute/vision/weights/README.md
 
 # All weight/checkpoint formats across the entire project
 *.pt

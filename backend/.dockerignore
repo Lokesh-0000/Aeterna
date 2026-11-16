@@ -1,0 +1,69 @@
+# =============================================================================
+# Aeterna Backend — .dockerignore
+# Exclude build caches, local executables, and non-essential files from Docker image
+# =============================================================================
+
+# Local binaries and tunnel executables
+ngrok.exe
+ngrok
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Bytecode and runtime caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment files and credentials
+.env
+.env.*
+secrets/
+credentials/
+*.pem
+*.key
+
+# Git metadata
+.git/
+.gitignore
+
+# Testing and coverage reports
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.hypothesis/
+
+# Linting and type checking caches
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+
+# IDE and editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating system artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Documentation and temporary files
+*.md
+!weights/README.md
+*.log
+tmp/
+temp/
