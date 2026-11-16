@@ -4,7 +4,7 @@ import 'package:http_parser/http_parser.dart';
 import 'package:http/http.dart' as http;
 
 class ApiClient {
-  static const String baseUrl = 'https://chute-tightwad-richly.ngrok-free.dev';
+  static const String baseUrl = 'https://aeterna-7g4a.onrender.com';
 
   Future<String> identifyFood(File imageFile) async {
     try {

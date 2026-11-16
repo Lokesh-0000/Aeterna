@@ -22,12 +22,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt ./
 
 # -----------------------------------------------------------------------------
-# CRUCIAL: Install CPU-only PyTorch & torchvision first
-# Prevents pulling ~2.5GB+ CUDA/ROCm binaries from default PyPI index,
-# slashing the final Docker image footprint down to ~400MB.
+# Install lightweight production dependencies (ONNX Runtime, FastAPI, etc.)
 # -----------------------------------------------------------------------------
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu && \
     pip install --no-cache-dir -r requirements.txt
 
 # Copy application source directories into container
